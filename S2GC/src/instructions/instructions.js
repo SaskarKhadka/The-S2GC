@@ -88,4 +88,8 @@ class Instructions {
   }
 
   static instructionToBinary(instruction) {}
+
+  static supportsImmediateAddressing(instruction) {
+  return !["STA", "STB", "ISZ", "XCHG"].includes(instruction);
+}
 }

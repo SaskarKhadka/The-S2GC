@@ -3,7 +3,7 @@
 @import url("./Toast//toast.css");
 @import url("./navbar.css");
 @import url("./bus/commonBus.css");
-@import url("./codeEditor/code.css");
+@import url("./codeeditor/code.css");
 @import url("./memory/slider.css");
 @import url("./memory/table.css");
 @import url("./memory/toggle.css");
@@ -28,7 +28,7 @@
 @import url("./model/confirmation.css");
 @import url("./video/video.css");
 @import url("./About/about.css");
-@import url("./codeEditor/loadExample.css");
+@import url("./codeeditor/loadExample.css");
 
 @media only screen and (min-width: 768px) {
   .body-content {

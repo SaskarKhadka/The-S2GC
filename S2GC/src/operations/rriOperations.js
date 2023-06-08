@@ -281,6 +281,8 @@ class RRIOperations {
   #resetCounter() {
     seqCounter.clrFlag(true);
     seqCounter.clearValue();
+
+    clearSC();
   }
   #aluToAC() {
     ALUtoAC();

@@ -2,8 +2,6 @@ async function executeFetchCycle() {
   let state = stateDecoder.selectOutput(seqCounter.VALUE());
   while (parseInt(state) < 3) {
     await fetchOps.performOperations(`T${state}`);
-    seqCounter.inrFlag(true);
-    seqCounter.increamentValue();
     state = stateDecoder.selectOutput(seqCounter.VALUE());
   }
 }
@@ -13,8 +11,6 @@ async function executeDecodeCycle() {
 
   while (parseInt(state) < 5) {
     await decodeOps.performOperations(`T${state}`);
-    seqCounter.inrFlag(true);
-    seqCounter.increamentValue();
     state = stateDecoder.selectOutput(seqCounter.VALUE());
   }
 }
@@ -29,8 +25,6 @@ async function executeEffectiveAddressResolver() {
   condition += `T${state}`;
   if (parseInt(state) == 5) {
     await resolveEffecAddOps.performOperations(condition);
-    seqCounter.inrFlag(true);
-    seqCounter.increamentValue();
     state = stateDecoder.selectOutput(seqCounter.VALUE());
   }
 }
@@ -58,15 +52,16 @@ async function executeMRIOperationCycle() {
   while (parseInt(state) > 5) {
     await mriOps.performOperations(`D${instType}T${state}`);
     if (seqCounter.VALUE() == "0000") break;
-    seqCounter.inrFlag(true);
-    seqCounter.increamentValue();
     state = stateDecoder.selectOutput(seqCounter.VALUE());
   }
 }
 
 function loadInstructionToMemory() {
   const instructions = assembler.getInstructions();
-  let memAddress = 4096;
+  if (instructions.length > PROGRAM_MEMORY_SIZE) {
+    throw new Error(`Program exceeds available instruction memory: ${PROGRAM_MEMORY_SIZE}`);
+  }
+  let memAddress = PROGRAM_START_ADDRESS;
   for (let instruction of instructions) {
     document.getElementById(memAddress.toString(16).toUpperCase()).innerHTML =
       Arithmetics.binaryToDecimal(instruction);
@@ -78,28 +73,38 @@ function loadInstructionToMemory() {
 // }
 
 async function runInstructions() {
+  resetBusArchitecture();
   loadInstructionToMemory();
+  captureMemoryBaseline();
   const editedMemValues = document.querySelectorAll(".edited");
   let values = {};
   for (let each of editedMemValues) {
     values[each.id] = each.innerHTML;
   }
   document.getElementById(ssId).innerHTML = "1";
-  while (true) {
-    await executeFetchCycle();
-    await executeDecodeCycle();
-    let instType = instTypeDecoder.currOutput();
-    if (instType == "31") {
-      await executeRRIOperationCycle();
-    } else {
-      await executeEffectiveAddressResolver();
-      await executeMRIOperationCycle();
+  const MAX_INSTRUCTIONS = 1000;
+  let executedInstructions = 0;
+  try{
+    while (true) {
+      if (executedInstructions >= MAX_INSTRUCTIONS) {
+        throw new Error("Instruction execution limit exceeded.");
+      }
+      executedInstructions++;
+      await executeFetchCycle();
+      await executeDecodeCycle();
+      let instType = instTypeDecoder.currOutput();
+      if (instType == "31") {
+        await executeRRIOperationCycle();
+      } else {
+        await executeEffectiveAddressResolver();
+        await executeMRIOperationCycle();
+      }
+      if (getValue(ssId) == "0") break;
     }
-    if (getValue(ssId) == "0") break;
+  } finally {
+    resetBusArchitecture();
+    resetMemory(values);
   }
-  resetBusArchitecture();
-
-  resetMemory(values);
 
   // LDA #-5;asd:INCA;INCB;TESTB #5;JNZ asd;HLT;
 
@@ -109,25 +114,41 @@ async function runInstructions() {
 // const button = document.getElementById("run-button");
 // button.addEventListener("click", runInstructions);
 
+function resetPlaybackHistory() {
+  paused = true;
+
+  playbackSession++;
+
+  myOperations.length = 0;
+  myColors.length = 0;
+  operationsIndex = -1;
+
+  stack.reset();
+}
+
 const button = document.getElementById("run-button");
-button.addEventListener("click", function () {
+button.addEventListener("click", async function () {
+  resetPlaybackHistory();
+  scanner.reset();
+  assembler.reset(); 
   const textareaValue = document.getElementById("code-editor").value;
-  const isHLTFound = textareaValue.includes("HLT;");
   try {
     scanner.setCode(textareaValue);
     scanner.lexer();
     assembler.setTokens(scanner.tokens());
     assembler.assembleTokens();
+    const isHLTFound = assembler.getInstructions().includes(Instructions.rriInstructions.HLT);
     if (!isHLTFound) {
-      createToast("error", "Progarm must ends with HLT;");
-      return;
+      throw new Error("Program must contain a HLT instruction.");
     }
     removeDisableClassList();
-    runInstructions();
+    await runInstructions();
   } catch (ex) {
     createToast("error", ex);
     scanner.reset();
     assembler.reset();
+    resetPlaybackHistory();
     resetBusArchitecture();
+    addDisableClassList();
   }
 });

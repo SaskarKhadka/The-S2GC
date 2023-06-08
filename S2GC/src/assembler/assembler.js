@@ -57,7 +57,6 @@ class Assembler {
       } else if (this.#nextToken == TokenType.IDENTIFIER) {
         this.#handleLabeledStatements();
       } else {
-        //createToast("error", "Invalid Statment Type!");
         this.#throwError("Invalid statement type");
       }
     }
@@ -66,12 +65,18 @@ class Assembler {
     for (let index in this.#instructions) {
       let label = this.#instructions[index].slice(7);
       if (this.#labelToAddress[label] != undefined) {
+        const address = this.#labelToAddress[label];
+        if (address < MIN_MEMORY_ADDRESS || address > MAX_MEMORY_ADDRESS) 
+          throw `Label address out of bounds: ${label}`;
+
         this.#instructions[index] =
           this.#instructions[index].slice(0, 7) +
           Arithmetics.createStandardSize(
-            Arithmetics.decimalToBinary(this.#labelToAddress[label]),
+            Arithmetics.decimalToBinary(address),
             25
           );
+      } else if (!/^[01]+$/.test(label)) {
+        throw `Undefined label: ${label}`;
       }
     }
   }
@@ -86,12 +91,13 @@ class Assembler {
 
   #mriInstruction() {
     // handle opcode
-    let binaryOpcode = Instructions.mriInstructions[this.#nextLexeme];
+    let instruction = this.#nextLexeme
+    let binaryOpcode = Instructions.mriInstructions[instruction];
     instTypeDecoder.selectOutput(binaryOpcode);
     let binaryAddMode = "00";
     let binarySign = "0";
     let binaryOperand = "";
-    const canHaveLabel = Instructions.canHaveLabelAsOperand(this.#nextLexeme);
+    const canHaveLabel = Instructions.canHaveLabelAsOperand(instruction);
     this.#getToken();
 
     // handle operand
@@ -124,47 +130,41 @@ class Assembler {
       if (binaryAddMode == "10") {
         //immediate
         // TODO: ya majale herne
+        if (!Instructions.supportsImmediateAddressing(instruction)) {
+          this.#throwError(
+            `${instruction} does not support immediate addressing`
+          );
+        }
         if (
           this.#nextToken == TokenType.MINUS ||
           this.#nextToken == TokenType.PLUS
         ) {
-          let binarySign = this.#nextToken == TokenType.MINUS ? "1" : "0";
+          binarySign = this.#nextToken == TokenType.MINUS ? "1" : "0";
           this.#getToken();
-          if (this.#nextToken == TokenType.NUMBER) {
-            binaryOperand =
-              binarySign +
-              Arithmetics.createStandardSize(
-                Arithmetics.decimalToBinary(parseInt(this.#nextLexeme)),
-                24
-              );
-          } else {
-            //createToast(
-            //   "error",
-            //   "Invalid operand value for Memory Reference Instructions!"
-            // );
-            this.#throwError(
-              "Invalid operand value for Memory Reference Instructions"
-            );
-          }
-        } else if (this.#nextToken == TokenType.NUMBER) {
-          binaryOperand =
-            "0" +
-            Arithmetics.createStandardSize(
-              Arithmetics.decimalToBinary(parseInt(this.#nextLexeme)),
-              24
-            );
-        } else {
-          //createToast(
-          //   "error",
-          //   "Invalid operand value for Memory Reference Instructions!"
-          // );
+        }
+        if (this.#nextToken != TokenType.NUMBER) {
           this.#throwError(
             "Invalid operand value for Memory Reference Instructions"
           );
         }
+        const magnitude = Number(this.#nextLexeme)
+        if (!Number.isSafeInteger(magnitude) || magnitude < 0 || magnitude > MAX_IMMEDIATE_MAGNITUDE) {
+          this.#throwError("Immediate operand out of bounds");
+        }
+        binaryOperand =
+          binarySign +
+          Arithmetics.createStandardSize(
+            Arithmetics.decimalToBinary(parseInt(this.#nextLexeme)),
+            24
+          );
       } else {
         // direct and indirect
         if (this.#nextToken == TokenType.NUMBER) {
+          const address = Number(this.#nextLexeme);
+          if (!Number.isInteger(address) || address < MIN_MEMORY_ADDRESS || address > MAX_MEMORY_ADDRESS) {
+            this.#throwError("Memory address out of bounds");
+          }
+
           binaryOperand = Arithmetics.createStandardSize(
             Arithmetics.decimalToBinary(parseInt(this.#nextLexeme)),
             25
@@ -220,14 +220,18 @@ class Assembler {
   }
 
   #handleLabeledStatements() {
-    this.#labelToAddress[this.#nextLexeme] = this.#currentMemAddress;
+    const label = this.#nextLexeme;
+
+    // no duplicates
+    if (Object.hasOwn(this.#labelToAddress, label)) {
+      this.#throwError(`Duplicate label: ${label}`);
+    }
     this.#getToken();
     if (this.#nextToken != TokenType.COLON) {
-      //createToast("error", "Invalid Statement!");
       this.#throwError("Invalid statement");
     }
-    this.assembleTokens();
-    this.#currentMemAddress++;
+    this.#labelToAddress[label] = this.#currentMemAddress;
+    this.#getToken();
   }
 
   #peekNext() {

@@ -31,17 +31,8 @@ function loadDR() {
 }
 
 function incrementDR() {
-  const drValue = parseInt(getValue(drId));
-  if (drValue == 0) {
-    ACContentID.innerHTML = "+1";
-  } else {
-    if (drValue < 0) {
-      DRContentID.innerHTML++;
-    } else {
-      DRContentID.innerHTML = "+" + (drValue + 1).toString();
-    }
-    DRIncrementColors();
-  }
+  DRContentID.innerHTML = Arithmetics.incrementSignedRegisterValue(getValue(drId));
+  DRIncrementColors();
 }
 
 function clearDR() {

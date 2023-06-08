@@ -15,7 +15,33 @@ class Arithmetics {
     }
   }
 
+  static validateSignedRegisterValue(value) {
+    const number = Number(value);
+
+    if (
+      !Number.isSafeInteger(number) ||
+      Math.abs(number) > MAX_SIGNED_MAGNITUDE
+    ) {
+      throw new Error(`Signed register value out of bounds: ${value}`);
+    }
+    return number;
+  }
+
+  static incrementSignedRegisterValue(value) {
+    const currentValue = Arithmetics.validateSignedRegisterValue(value);
+    const nextValue = Arithmetics.validateSignedRegisterValue(currentValue + 1);
+
+    return nextValue > 0
+      ? "+" + nextValue
+      : nextValue.toString();
+  }
+
   static decimalToBinary(num) {
+    num = Number(num);
+
+    if (!Number.isSafeInteger(num) || num < 0) {
+      throw new Error("Invalid unsigned decimal value");
+    }
     let binEq = "";
     while (num != 0) {
       let rem = num % 2;
@@ -36,9 +62,9 @@ class Arithmetics {
     return decEq;
   }
 
-  static add(num1, num2) {
+  static add(num1, num2, carryIn = "0") {
     let sum = "";
-    let carry = "0";
+    let carry = carryIn;
     let carryNMinus1 = carry;
     for (let i = num1.length - 1; i >= 0; i--) {
       carryNMinus1 = carry;
@@ -61,7 +87,7 @@ class Arithmetics {
   }
 
   static subtract(num1, num2) {
-    return Arithmetics.add(num1, Arithmetics.twosComplement(num2));
+    return Arithmetics.add(num1, Arithmetics.complement(num2), "1");
   }
 
   static twosComplement(num) {

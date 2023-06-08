@@ -12,5 +12,5 @@ function toggleMemorySlot(value) {
     document.getElementById("memoryType0").style.display = null;
   }
   document.getElementById("slider-input").value = 0;
-  document.getElementById("sliderValue").innerHTML = 0;
+  sliderChange(0);
 }

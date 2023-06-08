@@ -6,17 +6,8 @@ function loadB() {
 }
 
 function incrementB() {
-  const bValue = parseInt(getValue(bId));
-  if (bValue == 0) {
-    BContentID.innerHTML = "+1";
-  } else {
-    if (bValue < 0) {
-      BContentID.innerHTML++;
-    } else {
-      BContentID.innerHTML = "+" + (bValue + 1).toString();
-    }
-    BIncrementColors();
-  }
+  BContentID.innerHTML = Arithmetics.incrementSignedRegisterValue(getValue(bId));
+  BIncrementColors();
 }
 
 function clearB() {

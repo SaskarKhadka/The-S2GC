@@ -6,13 +6,16 @@ class FetchOperations {
       T0: [
         [[this.#pcToBus], [[PCtoBusColors, { needParams: false }, {}]]],
         [[this.#busToAR], [[ARLoadColors, { needParams: false }, {}]]],
+        [[this.#incrementSC], [[SCIncrementColors, { needParams: false }, {}]]],
       ],
       T1: [
         [[this.#ramToBus], [[memoryReadColors, { needParams: false }, {}]]],
         [[this.#busToIR], [[IRLoadColors, { needParams: false }, {}]]],
+        [[this.#incrementSC], [[SCIncrementColors, { needParams: false }, {}]]],
       ],
       T2: [
         [[this.#incrementPC], [[PCIncrementColors, { needParams: false }, {}]]],
+        [[this.#incrementSC], [[SCIncrementColors, { needParams: false }, {}]]],
       ],
     };
   }
@@ -27,6 +30,13 @@ class FetchOperations {
 
   #ramToBus() {
     memoryRead();
+  }
+
+  #incrementSC() {
+    seqCounter.inrFlag(true);
+    seqCounter.increamentValue();
+    
+    incrementSC();
   }
 
   #busToIR() {

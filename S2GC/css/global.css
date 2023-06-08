@@ -3,7 +3,7 @@
 :root {
     --darker: #000000;
     --dark: #515151;
-    --overlay: rgba(0, 0, 0, 0.4)
+    --overlay: rgba(0, 0, 0, 0.4);
     --red: #d10808;
     --lightYellow: #c6fd58;
     --green: #699d00;

@@ -1,3 +1,4 @@
+const scId = "SC-content-value";
 const acId = "AC-content-value";
 const drId = "DR-content-value";
 const irId = "IR-content-value";
@@ -46,7 +47,7 @@ const TokenType = {
   EOF: "EOF",
   IDENTIFIER: "IDENTIFIER",
   COLON: "COLON",
-  SEMICOLON: "COLON",
+  SEMICOLON: "SEMICOLON",
   KEYWORD: "KEYWORD",
   AT: "AT",
   PLUS: "PLUS",
@@ -61,3 +62,14 @@ let paused = false;
 let prev = false;
 let next = false;
 let play = false;
+
+const MEMORY_SIZE = 8192;
+const MIN_MEMORY_ADDRESS = 0;
+const MAX_MEMORY_ADDRESS = MEMORY_SIZE - 1;
+
+const PROGRAM_START_ADDRESS = 4096;
+const PROGRAM_MEMORY_SIZE = MEMORY_SIZE - PROGRAM_START_ADDRESS;
+
+const MAX_SIGNED_MAGNITUDE = (2 ** (acSize - 1)) - 1;
+const IMMEDIATE_MAGNITUDE_BITS = 24;
+const MAX_IMMEDIATE_MAGNITUDE = (2 ** IMMEDIATE_MAGNITUDE_BITS) - 1;

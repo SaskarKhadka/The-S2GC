@@ -2,14 +2,18 @@ class ResolveEffectiveAddressOperations {
   #decodeOperations;
   constructor() {
     this.#decodeOperations = {
-      "D31'I1'I0'T5": [],
+      "D31'I1'I0'T5": [
+        [[this.#incrementSC], [[SCIncrementColors, { needParams: false }, {}]]],
+      ],
       "D31'I1I0'T5": [
         [[this.#irToBus], [[IRtoBusColors, { needParams: false }, {}]]],
         [[this.#busToDR], [[DRLoadColors, { needParams: false }, {}]]],
+        [[this.#incrementSC], [[SCIncrementColors, { needParams: false }, {}]]],
       ],
       "D31'I1I0T5": [
         [[this.#ramToBus], [[memoryReadColors, { needParams: false }, {}]]],
         [[this.#busToAR], [[ARLoadColors, { needParams: false }, {}]]],
+        [[this.#incrementSC], [[SCIncrementColors, { needParams: false }, {}]]],
       ],
     };
   }
@@ -36,7 +40,15 @@ class ResolveEffectiveAddressOperations {
   }
 
   #busToAR() {
+    validateMemoryAddress(getValue(busId));
     loadAR();
+  }
+
+  #incrementSC() {
+    seqCounter.inrFlag(true);
+    seqCounter.increamentValue();
+    
+    incrementSC();
   }
 
   async performOperations(condition) {

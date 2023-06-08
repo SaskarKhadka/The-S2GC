@@ -52,12 +52,14 @@ function disablePause() {
 }
 addDisableClassList();
 
+let playbackSession = 0;
+
 async function playSimulation() {
   removeDisableClassList();
   disablePlay();
-  // play = true;
   paused = false;
-  while (!paused && operationsIndex < myOperations.length - 1) {
+  const session = ++playbackSession;
+  while (!paused && session === playbackSession && operationsIndex < myOperations.length - 1) {
     signalOff();
     const currentState = getCurrentState();
     stack.push(currentState);
@@ -73,6 +75,8 @@ async function playSimulation() {
   }
 }
 function playForward() {
+  paused = true;
+  playbackSession++;
   removeDisableClassList();
   signalOff();
   if (operationsIndex < myOperations.length - 1) {
@@ -82,28 +86,32 @@ function playForward() {
     const operation = myOperations[operationsIndex];
     operation[1]();
   } else {
-    createToast("Warning", "Microoperation Stack Overflow!");
+    createToast("warning", "Microoperation Stack Overflow!");
   }
 }
 
 function playBackward() {
+  paused = true;
+  playbackSession++;
   removeDisableClassList();
   signalOff();
-  if (operationsIndex > 0) {
+  if (operationsIndex >= 0) {
     if (!stack.isEmpty()) {
       setCurrentState(stack.pop());
     }
     operationsIndex--;
-    const colors = myColors[operationsIndex];
-    for (let color of colors) {
-      const colorFunc = color[0];
-      if (color[1].needParams) {
-        colorFunc(color[2].params);
-      } else {
-        colorFunc();
+    if (operationsIndex >= 0) {
+      const colors = myColors[operationsIndex];
+      for (let color of colors) {
+        const colorFunc = color[0];
+        if (color[1].needParams) {
+          colorFunc(color[2].params);
+        } else {
+          colorFunc();
+        }
       }
+      // operation[1]();
     }
-    // operation[1]();
   } else {
     operationsIndex = -1;
     createToast("warning", "Microoperation Stack Underflow!");
@@ -114,6 +122,7 @@ function pauseSimulation() {
   removeDisableClassList();
   disablePause();
   paused = true;
+  playbackSession++;
 }
 
 function resetSimulation() {
@@ -127,6 +136,7 @@ function resetSimulation() {
   function okButtonClick(event) {
     event.preventDefault();
     pauseSimulation();
+    resetPlaybackHistory();
     addDisableClassList();
     hideConfirmationBox();
     resetBusArchitecture();

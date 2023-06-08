@@ -18,6 +18,7 @@ class MRIOperations {
           [this.#ifNotImmedAddBusToDR],
           [[ifNotImmedAddDRLoadColors, { needParams: false }, {}]],
         ],
+        [[this.#incrementSC], [[SCIncrementColors, { needParams: false }, {}]]],
       ],
       D0T7: [
         [
@@ -40,6 +41,7 @@ class MRIOperations {
           [this.#ifNotImmedAddBusToDR],
           [[ifNotImmedAddDRLoadColors, { needParams: false }, {}]],
         ],
+        [[this.#incrementSC], [[SCIncrementColors, { needParams: false }, {}]]],
       ],
       D1T7: [
         [
@@ -62,6 +64,7 @@ class MRIOperations {
           [this.#ifNotImmedAddBusToDR],
           [[ifNotImmedAddDRLoadColors, { needParams: false }, {}]],
         ],
+        [[this.#incrementSC], [[SCIncrementColors, { needParams: false }, {}]]],
       ],
       D2T7: [
         [
@@ -84,6 +87,7 @@ class MRIOperations {
           [this.#ifNotImmedAddBusToDR],
           [[ifNotImmedAddDRLoadColors, { needParams: false }, {}]],
         ],
+        [[this.#incrementSC], [[SCIncrementColors, { needParams: false }, {}]]],
       ],
       D3T7: [
         [
@@ -95,6 +99,7 @@ class MRIOperations {
         ],
         [[this.#andACandDR], [[ALUoperationColors, { needParams: false }, {}]]],
         [[this.#aluToAC], [[ALUtoACColors, { needParams: false }, {}]]],
+        [[this.#incrementSC], [[SCIncrementColors, { needParams: false }, {}]]],
       ],
       D3T8: [
         [[this.#acToALU], [[ACtoALUColors, { needParams: false }, {}]]],
@@ -114,6 +119,7 @@ class MRIOperations {
           [this.#ifNotImmedAddBusToDR],
           [[ifNotImmedAddDRLoadColors, { needParams: false }, {}]],
         ],
+        [[this.#incrementSC], [[SCIncrementColors, { needParams: false }, {}]]],
       ],
       D4T7: [
         [
@@ -125,6 +131,7 @@ class MRIOperations {
         ],
         [[this.#orACandDR], [[ALUoperationColors, { needParams: false }, {}]]],
         [[this.#aluToAC], [[ALUtoACColors, { needParams: false }, {}]]],
+        [[this.#incrementSC], [[SCIncrementColors, { needParams: false }, {}]]],
       ],
       D4T8: [
         [[this.#acToALU], [[ACtoALUColors, { needParams: false }, {}]]],
@@ -144,6 +151,7 @@ class MRIOperations {
           [this.#ifNotImmedAddBusToDR],
           [[ifNotImmedAddDRLoadColors, { needParams: false }, {}]],
         ],
+        [[this.#incrementSC], [[SCIncrementColors, { needParams: false }, {}]]],
       ],
       D5T7: [
         [[this.#drToALU], [[DRtoALUColors, { needParams: false }, {}]]],
@@ -160,6 +168,7 @@ class MRIOperations {
           [this.#ifNotImmedAddBusToDR],
           [[ifNotImmedAddDRLoadColors, { needParams: false }, {}]],
         ],
+        [[this.#incrementSC], [[SCIncrementColors, { needParams: false }, {}]]],
       ],
       D6T7: [
         [[this.#drToALU], [[DRtoALUColors, { needParams: false }, {}]]],
@@ -186,13 +195,16 @@ class MRIOperations {
           [this.#ifNotImmedAddBusToDR],
           [[ifNotImmedAddDRLoadColors, { needParams: false }, {}]],
         ],
+        [[this.#incrementSC], [[SCIncrementColors, { needParams: false }, {}]]],
       ],
       D9T7: [
         [[this.#incrementDR], [[DRIncrementColors, { needParams: false }, {}]]],
+        [[this.#incrementSC], [[SCIncrementColors, { needParams: false }, {}]]],
       ],
       D9T8: [
         [[this.#drToBus], [[DRtoBusColors, { needParams: false }, {}]]],
         [[this.#busToRam], [[memoryWriteColors, { needParams: false }, {}]]],
+        [[this.#incrementSC], [[SCIncrementColors, { needParams: false }, {}]]],
       ],
       D9T9: [
         [
@@ -209,9 +221,11 @@ class MRIOperations {
       D11T6: [
         [[this.#pcToBus], [[PCtoBusColors, { needParams: false }, {}]]],
         [[this.#busToRam], [[memoryWriteColors, { needParams: false }, {}]]],
+        [[this.#incrementSC], [[SCIncrementColors, { needParams: false }, {}]]],
       ],
       D11T7: [
         [[this.#incrementAR], [[ARIncrementColors, { needParams: false }, {}]]],
+        [[this.#incrementSC], [[SCIncrementColors, { needParams: false }, {}]]],
       ],
       D11T8: [
         [[this.#arToBus], [[ARtoBusColors, { needParams: false }, {}]]],
@@ -221,10 +235,12 @@ class MRIOperations {
       D12T6: [
         [[this.#ramToBus], [[memoryReadColors, { needParams: false }, {}]]],
         [[this.#busToDR], [[DRLoadColors, { needParams: false }, {}]]],
+        [[this.#incrementSC], [[SCIncrementColors, { needParams: false }, {}]]],
       ],
       D12T7: [
         [[this.#acToBus], [[ACtoBusColors, { needParams: false }, {}]]],
         [[this.#busToRam], [[memoryWriteColors, { needParams: false }, {}]]],
+        [[this.#incrementSC], [[SCIncrementColors, { needParams: false }, {}]]],
       ],
       D12T8: [
         [[this.#drToALU], [[DRtoALUColors, { needParams: false }, {}]]],
@@ -241,6 +257,7 @@ class MRIOperations {
           [this.#ifNotImmedAddBusToDR],
           [[ifNotImmedAddDRLoadColors, { needParams: false }, {}]],
         ],
+        [[this.#incrementSC], [[SCIncrementColors, { needParams: false }, {}]]],
       ],
       D13T7: [
         [
@@ -272,6 +289,7 @@ class MRIOperations {
           [this.#ifNotImmedAddBusToDR],
           [[ifNotImmedAddDRLoadColors, { needParams: false }, {}]],
         ],
+        [[this.#incrementSC], [[SCIncrementColors, { needParams: false }, {}]]],
       ],
       // D14T7: [this.#acToBus, this.#busToTR],
       // D14T8: [this.#drToALU, this.#transferDR, this.#aluToAC],
@@ -314,6 +332,7 @@ class MRIOperations {
           [this.#ifNotImmedAddBusToDR],
           [[ifNotImmedAddDRLoadColors, { needParams: false }, {}]],
         ],
+        [[this.#incrementSC], [[SCIncrementColors, { needParams: false }, {}]]],
       ],
       D15T7: [
         [
@@ -347,13 +366,14 @@ class MRIOperations {
           [this.#ifNotImmedAddBusToDR],
           [[ifNotImmedAddDRLoadColors, { needParams: false }, {}]],
         ],
+        [[this.#incrementSC], [[SCIncrementColors, { needParams: false }, {}]]],
       ],
       D16T7: [
         [
-          [this.#acDRToALU],
+          [this.#bDRToALU],
           [
             [DRtoALUColors, { needParams: false }, {}],
-            [ACtoALUColors, { needParams: false }, {}],
+            [BtoALUColors, { needParams: false }, {}],
           ],
         ],
         [[this.#testBandDR], [[ALUoperationColors, { needParams: false }, {}]]],
@@ -439,49 +459,49 @@ class MRIOperations {
   }
 
   #ifNotsXORvAndNotzARToBus() {
-    if (getValue(sId) == getValue(zId) && getValue(zId) == "0") {
+    if (getValue(sId) == getValue(vId) && getValue(zId) == "0") {
       ARtoBUS();
     }
   }
 
   #ifNotsXORvAndNotzBusToPC() {
-    if (getValue(sId) == getValue(zId) && getValue(zId) == "0") {
+    if (getValue(sId) == getValue(vId) && getValue(zId) == "0") {
       loadPC();
     }
   }
 
   #ifsXORvORzARToBus() {
-    if (getValue(sId) != getValue(zId) || getValue(zId) == "1") {
+    if (getValue(sId) != getValue(vId) || getValue(zId) == "1") {
       ARtoBUS();
     }
   }
 
   #ifsXORvORzBusToPC() {
-    if (getValue(sId) != getValue(zId) || getValue(zId) == "1") {
+    if (getValue(sId) != getValue(vId) || getValue(zId) == "1") {
       loadPC();
     }
   }
 
   #ifsXORvARToBus() {
-    if (getValue(sId) != getValue(zId)) {
+    if (getValue(sId) != getValue(vId)) {
       ARtoBUS();
     }
   }
 
   #ifNotsXORvARToBus() {
-    if (getValue(sId) == getValue(zId)) {
+    if (getValue(sId) == getValue(vId)) {
       ARtoBUS();
     }
   }
 
   #ifsXORvBusToPC() {
-    if (getValue(sId) != getValue(zId)) {
+    if (getValue(sId) != getValue(vId)) {
       loadPC();
     }
   }
 
   #ifNotsXORvBusToPC() {
-    if (getValue(sId) == getValue(zId)) {
+    if (getValue(sId) == getValue(vId)) {
       loadPC();
     }
   }
@@ -531,12 +551,17 @@ class MRIOperations {
   }
 
   #sXORv() {
-    return getValue(sId) != getValue(zId);
+    return getValue(sId) != getValue(vId);
   }
 
   #isDRZero() {
     const drValue = getValue(drId);
     return parseInt(drValue) == 0;
+  }
+
+  #bDRToALU() {
+    BtoALU();
+    DRtoALU();
   }
 
   #ramToBus() {
@@ -667,10 +692,18 @@ class MRIOperations {
     incrementAC();
   }
 
+  #incrementSC() {
+    seqCounter.inrFlag(true);
+    seqCounter.increamentValue();
+
+    incrementSC()
+  }
+
   #resetCounter() {
     seqCounter.clrFlag(true);
     seqCounter.clearValue();
-    // clear SC
+
+    clearSC();
   }
 
   async performOperations(condition) {

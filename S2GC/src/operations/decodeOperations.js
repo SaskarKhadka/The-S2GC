@@ -14,6 +14,7 @@ class DecodeOperations {
             [activeBoxOn, { needParams: true }, { params: "FF-I0" }],
           ],
         ],
+        [[this.#incrementSC], [[SCIncrementColors, { needParams: false }, {}]]],
       ],
       T4: [
         [
@@ -24,6 +25,7 @@ class DecodeOperations {
           [this.#ifNotImmedAddBusToAR],
           [[ARLoadColors, { needParams: false }, {}]],
         ],
+        [[this.#incrementSC], [[SCIncrementColors, { needParams: false }, {}]]],
       ],
     };
   }
@@ -58,6 +60,13 @@ class DecodeOperations {
 
   #busToAR() {
     loadAR();
+  }
+
+  #incrementSC() {
+    seqCounter.inrFlag(true);
+    seqCounter.increamentValue();
+    
+    incrementSC();
   }
 
   async performOperations(condition) {

@@ -9,15 +9,26 @@ const resolveEffecAddOps = new ResolveEffectiveAddressOperations();
 const rriOps = new RRIOperations();
 const mriOps = new MRIOperations();
 
+const memoryBaseline = new Map();
+
+function captureMemoryBaseline() {
+  memoryBaseline.clear();
+
+  for (const cell of document.querySelectorAll(".cellData")) {
+    memoryBaseline.set(cell.id, cell.innerHTML);
+  }
+}
+
 function resetMemory(editedMemValues) {
   const newEditedMemValues = document.querySelectorAll(".edited");
   for (let element of newEditedMemValues) {
-    element.innerHTML = "00";
+    element.innerHTML = memoryBaseline.get(element.id) ?? "00";
     element.classList.remove("edited");
   }
   for (const [key, value] of Object.entries(editedMemValues)) {
-    document.getElementById(key).innerHTML = value;
-    document.getElementById(key).classList.add("edited");
+    const cell = document.getElementById(key);
+    cell.innerHTML = value;
+    cell.classList.add("edited");
   }
 }
 
@@ -36,6 +47,7 @@ function resetBusArchitecture() {
   document.getElementById(aluCarryId).innerHTML = "0";
   document.getElementById(aluOpId).innerHTML = "0";
   document.getElementById(aluOverflowId).innerHTML = "0";
+  document.getElementById(scId).innerHTML = "0";
   seqCounter.setValue("0000");
   changeStateFF("I0", "0");
   changeStateFF("I1", "0");
@@ -59,7 +71,8 @@ function getCurrentState() {
     b: getValue(bId),
     tr: getValue(trId),
     ir: getValue(irId),
-    sc: seqCounter.VALUE(),
+    sc: getValue(scId),
+    sc_internal: seqCounter.VALUE(),
     inpr: getValue(inprId),
     outr: getValue(outrId),
     i0: getValue(i0Id),
@@ -78,7 +91,11 @@ function getCurrentState() {
     alu: getValue(aluValId),
     aluCarry: getValue(aluCarryId),
     aluOver: getValue(aluOverflowId),
+    memory: {},
   };
+  for (const cell of document.querySelectorAll(".edited")) {
+    currentState.memory[cell.id] = cell.innerHTML;
+  }
   return currentState;
 }
 
@@ -96,8 +113,9 @@ function setCurrentState(state) {
   document.getElementById(aluCarryId).innerHTML = state.aluCarry;
   document.getElementById(aluOpId).innerHTML = state.aluOp;
   document.getElementById(aluOverflowId).innerHTML = state.aluOver;
+  document.getElementById(scId).innerHTML = state.sc;
   document.getElementById(busId).innerHTML = state.bus;
-  seqCounter.setValue(state.sc);
+  seqCounter.setValue(state.sc_internal);
   changeStateFF("I0", state.i0);
   changeStateFF("I1", state.i1);
   changeStateFF("R", state.r);
@@ -109,6 +127,7 @@ function setCurrentState(state) {
   changeStateFF("S", state.s);
   changeStateFF("Z", state.z);
   changeStateFF("C", state.c);
+  resetMemory(state.memory);
 }
 
 const stack = new Stack();

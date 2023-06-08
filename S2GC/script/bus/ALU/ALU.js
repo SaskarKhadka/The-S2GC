@@ -122,11 +122,14 @@ function preProcessB(forADDSUB = false) {
   }
 }
 
-function binaryToDecimal(num, forADDSUB = false) {
+function binaryToDecimal(num, forADDSUB = false, forComparison = false) {
   if (forADDSUB) {
     if (num[0] == "1") {
       let result = Arithmetics.twosComplement(num);
-      result = Arithmetics.binaryToDecimal(result.slice(1));
+      result = Arithmetics.binaryToDecimal(result);
+      if (!forComparison && result > MAX_SIGNED_MAGNITUDE) {
+        throw new Error("Signed arithmetic overflow");
+      }
       return "1" + result.toString();
     } else {
       const result = Arithmetics.binaryToDecimal(num.slice(1));
@@ -136,7 +139,7 @@ function binaryToDecimal(num, forADDSUB = false) {
   } else {
     const result = Arithmetics.binaryToDecimal(num.slice(1));
     if (result == 0) return "0000";
-    else return "0" + result.toString();
+    else return num[0] + result.toString();
   }
 }
 
@@ -180,29 +183,29 @@ function performNAND() {
   document.getElementById(aluValId).innerHTML = result;
 }
 function performASHLAC() {
-  let result = Arithmetics.ashl(preProcessAC());
+  let result = Arithmetics.ashl(preProcessAC(true));
   document.getElementById(aluCarryId).innerHTML = result.carry;
   document.getElementById(aluOverflowId).innerHTML = result.overflow;
-  result = binaryToDecimal(result.result);
+  result = binaryToDecimal(result.result, true);
   document.getElementById(aluValId).innerHTML = result;
 }
 function performASHLB() {
-  let result = Arithmetics.ashl(preProcessB());
+  let result = Arithmetics.ashl(preProcessB(true));
   document.getElementById(aluCarryId).innerHTML = result.carry;
   document.getElementById(aluOverflowId).innerHTML = result.overflow;
-  result = binaryToDecimal(result.result);
+  result = binaryToDecimal(result.result, true);
   document.getElementById(aluValId).innerHTML = result;
 }
 function performASHRAC() {
-  let result = Arithmetics.ashr(preProcessAC());
+  let result = Arithmetics.ashr(preProcessAC(true));
   document.getElementById(aluCarryId).innerHTML = result.carry;
-  result = binaryToDecimal(result.result);
+  result = binaryToDecimal(result.result, true);
   document.getElementById(aluValId).innerHTML = result;
 }
 function performASHRB() {
-  let result = Arithmetics.ashr(preProcessB());
+  let result = Arithmetics.ashr(preProcessB(true));
   document.getElementById(aluCarryId).innerHTML = result.carry;
-  result = binaryToDecimal(result.result);
+  result = binaryToDecimal(result.result, true);
   document.getElementById(aluValId).innerHTML = result;
 }
 function performTRANSFERINPR() {
@@ -237,7 +240,7 @@ function performTESTAC() {
   let result = Arithmetics.subtract(preProcessAC(true), preProcessDR(true));
   document.getElementById(aluCarryId).innerHTML = result.carry;
   document.getElementById(aluOverflowId).innerHTML = result.overflow;
-  result = binaryToDecimal(result.sum, true);
+  result = binaryToDecimal(result.sum, true, true);
   document.getElementById(aluValId).innerHTML = result;
 }
 
@@ -245,7 +248,7 @@ function performTESTB() {
   let result = Arithmetics.subtract(preProcessB(true), preProcessDR(true));
   document.getElementById(aluCarryId).innerHTML = result.carry;
   document.getElementById(aluOverflowId).innerHTML = result.overflow;
-  result = binaryToDecimal(result.sum, true);
+  result = binaryToDecimal(result.sum, true, true);
   document.getElementById(aluValId).innerHTML = result;
 }
 

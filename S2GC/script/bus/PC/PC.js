@@ -6,7 +6,7 @@ function loadPC() {
 }
 
 function incrementPC() {
-  PCContentID.innerHTML++;
+  PCContentID.innerHTML = (Number(PCContentID.innerHTML) + 1) % (2 ** pcSize);
   PCIncrementColors();
 }
 

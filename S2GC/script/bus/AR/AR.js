@@ -12,7 +12,7 @@ function loadAR() {
 }
 
 function incrementAR() {
-  ARContentID.innerHTML++;
+  ARContentID.innerHTML = (Number(ARContentID.innerHTML) + 1) % (2 ** arSize);
   ARIncrementColors();
 }
 
