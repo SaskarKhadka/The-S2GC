@@ -34,6 +34,8 @@ HLT;
     title: "Sequential Search",
     code: `//Sequential Search for 
 //20 in memory location 1-10
+// IF FOUND, REGISTER B WILL HAVE THE MEMORY LOCATION
+// IF NOT FOUND, B WILL HAVE -1
 LDB #1;
 LOOP: STB @30;
 LDA $30;
@@ -42,6 +44,8 @@ JZ KEY_FOUND;
 INCB;
 TESTB #11;
 JNZ LOOP;
+LDB #-1;
+HLT;
 KEY_FOUND: HLT;
 `,
   },

@@ -1,6 +1,5 @@
 const hamburger = document.querySelector(".hamburger");
 const navMenu = document.querySelector(".nav-menu");
-const help = document.getElementById("open-help");
 const about = document.getElementById("about-btn");
 const github = document.getElementById("github");
 
@@ -15,11 +14,6 @@ window.onscroll = function () {
   hamburger.classList.remove("active");
   navMenu.classList.remove("active");
 };
-
-help.addEventListener("click", function helpListner() {
-  hamburger.classList.remove("active");
-  navMenu.classList.remove("active");
-});
 
 about.addEventListener("click", function aboutListner() {
   hamburger.classList.remove("active");
